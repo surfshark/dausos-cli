@@ -26,9 +26,11 @@ cp examples/auth.json.dist auth.json
 sudo ./dausos-cli -options options.json -auth auth.json
 ```
 
-On Windows, open PowerShell in the repository directory and run these commands.
+On Windows, the build uses cgo. Open PowerShell in the repository directory. Make sure `gcc` on `PATH` targets your
+Windows architecture, or set `CC` to the path of a compatible C compiler.
 
 ```powershell
+$env:CGO_ENABLED = '1'
 go build -o dausos-cli.exe .
 Copy-Item .\examples\options.json.dist .\options.json
 Copy-Item .\examples\auth.json.dist .\auth.json
