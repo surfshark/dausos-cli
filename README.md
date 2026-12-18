@@ -16,6 +16,9 @@ This repository is the program around them: options, tunnel interface, routes, D
 
 Requires Go 1.27.4 or newer.
 
+On Linux and macOS, replace the placeholders in `options.json` and `auth.json` after copying them and before running
+the client.
+
 ```bash
 go build -o dausos-cli .
 cp examples/options.json.dist options.json
@@ -23,9 +26,23 @@ cp examples/auth.json.dist auth.json
 sudo ./dausos-cli -options options.json -auth auth.json
 ```
 
-Both flags are required. Replace the placeholder values in both files first. The client stays connected until it
-receives Ctrl+C, `SIGTERM` or `SIGHUP`, then disconnects the session and removes the routes and
-DNS settings it added.
+On Windows, open PowerShell in the repository directory and run these commands.
+
+```powershell
+go build -o dausos-cli.exe .
+Copy-Item .\examples\options.json.dist .\options.json
+Copy-Item .\examples\auth.json.dist .\auth.json
+```
+
+Replace the placeholders in both files and [install the signed Windows driver](#windows-kernel-driver). Then open
+PowerShell as Administrator, return to the repository directory, and run the client.
+
+```powershell
+.\dausos-cli.exe -options options.json -auth auth.json
+```
+
+Both flags are required. The client stays connected until it receives Ctrl+C, `SIGTERM` or `SIGHUP`, then disconnects
+the session and removes the routes and DNS settings it added.
 
 While connected, the client reconnects on its own when:
 
@@ -92,12 +109,18 @@ client.
 
 ## Windows kernel driver
 
-Windows needs the signed Dausos driver package installed before the first connect. From an elevated prompt:
+Windows needs the signed Dausos driver package installed before the first connect. From the repository directory in
+PowerShell as Administrator, replace `C:\path\to\dausos.inf` with the path to the extracted driver's INF file.
 
+```powershell
+.\dausos-cli.exe install "C:\path\to\dausos.inf"
 ```
-dausos-cli.exe install <path-to-dausos.inf>
-dausos-cli.exe versions
-dausos-cli.exe remove
+
+To list or remove installed driver packages, use the following commands as needed.
+
+```powershell
+.\dausos-cli.exe versions
+.\dausos-cli.exe remove
 ```
 
 `install` installs the package, `versions` lists the installed package versions, and `remove` deletes them and reports
